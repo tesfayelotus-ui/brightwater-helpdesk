@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/bookings.csv
+data/evals.json
+evals_result.json
+.vercel/
