@@ -3,146 +3,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102f2a">
+<meta name="description" content="Brightwater Events Help Desk — answers about bookings, payments, venues and event policies.">
 <title>Brightwater Events | Help Desk</title>
 
 <style>
-* {
-    box-sizing: border-box;
+:root {
+    --green: #176b55;
+    --dark: #102f2a;
+    --light: #f3f7f5;
+    --text: #20332e;
+    --muted: #71817b;
+    --border: #e0e9e4;
+    --white: #ffffff;
 }
+
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f8;
-    color: #243044;
+    font-family: Inter, Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
 }
 
 header {
-    background: #153b35;
+    background: var(--dark);
     color: white;
-    padding: 28px 20px;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: .2px;
+}
+
+.brand span { color: #a8d9bd; }
+
+.header-label {
+    font-size: 13px;
+    color: #c5d9d0;
+}
+
+.hero {
+    background: linear-gradient(135deg, #102f2a, #1b5948);
+    color: white;
     text-align: center;
+    padding: 65px 20px 85px;
 }
 
-header h1 {
-    margin: 0 0 8px;
+.eyebrow {
+    display: inline-block;
+    border: 1px solid #6d9c88;
+    border-radius: 30px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: #d4ebdf;
+    margin-bottom: 17px;
 }
 
-header p {
-    margin: 0;
-    color: #d5e8df;
+.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 0 0 13px;
+}
+
+.hero p {
+    color: #d5e7df;
+    max-width: 560px;
+    line-height: 1.7;
+    margin: auto;
 }
 
 main {
-    max-width: 760px;
-    margin: 35px auto;
+    max-width: 850px;
+    margin: -40px auto 60px;
     padding: 0 18px;
+    position: relative;
 }
 
 .card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 14px #0000000d;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 27px;
     margin-bottom: 20px;
+    box-shadow: 0 8px 28px #163e2c0a;
+}
+
+.eval-status {
+    background: #edf7f1;
+    color: #246448;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 13px;
+    margin-bottom: 23px;
 }
 
 h2 {
-    margin-top: 0;
     font-size: 21px;
+    margin: 0 0 9px;
 }
 
-#question {
-    width: 100%;
-    min-height: 110px;
-    padding: 14px;
-    border: 1px solid #cbd5d1;
-    border-radius: 8px;
-    font-size: 16px;
-    resize: vertical;
-}
-
-button {
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 17px;
+.description {
+    color: var(--muted);
+    line-height: 1.6;
     font-size: 14px;
+    margin-bottom: 19px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 125px;
+    padding: 16px;
+    border: 1px solid #cedbd4;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #176b5518;
 }
 
 .ask-button {
-    background: #176b55;
-    color: white;
     width: 100%;
-    margin-top: 12px;
-    font-size: 16px;
+    padding: 15px;
+    border: 0;
+    border-radius: 10px;
+    margin-top: 13px;
+    background: var(--green);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
 }
 
-.ask-button:hover {
-    background: #105440;
-}
+.ask-button:hover { background: #10513f; }
 
 .ask-button:disabled {
-    opacity: 0.6;
+    opacity: .65;
     cursor: wait;
+}
+
+#status {
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 18px;
+    margin-bottom: 0;
 }
 
 .examples {
     display: flex;
     flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 15px;
+    gap: 10px;
+    margin-top: 18px;
 }
 
 .example {
-    background: #e9f2ee;
-    color: #205b48;
+    border: 1px solid #d7e7dd;
+    background: #f1f8f3;
+    color: #286047;
+    border-radius: 25px;
+    padding: 10px 14px;
+    font-size: 13px;
+    cursor: pointer;
 }
 
-.example:hover {
-    background: #d5e9df;
-}
+.example:hover { background: #e1f0e6; }
 
-#result {
-    display: none;
-}
+#result { display: none; }
 
 .answer {
-    line-height: 1.7;
+    background: #f6faf7;
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 18px;
+    line-height: 1.75;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.sources, .tools {
-    font-size: 14px;
-    color: #52616b;
-    margin-top: 18px;
+.result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.copy-button {
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: var(--green);
+}
+
+.metadata {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
 }
 
 .tag {
     display: inline-block;
-    background: #e9f2ee;
-    padding: 5px 9px;
-    border-radius: 5px;
-    margin: 4px;
-}
-
-#status {
-    color: #64748b;
-    font-size: 13px;
-    margin-top: 12px;
+    background: #eaf4ed;
+    color: #286047;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 7px 5px 0 0;
 }
 
 footer {
     text-align: center;
     padding: 25px;
-    color: #64748b;
-    font-size: 13px;
+    color: var(--muted);
+    font-size: 12px;
 }
 
-#eval-status {
-    font-weight: bold;
-    color: #176b55;
-    margin-bottom: 15px;
+@media (max-width: 600px) {
+    header { padding: 17px 20px; }
+    .header-label { display: none; }
+    .hero { padding: 50px 20px 75px; }
+    .card { padding: 20px; }
 }
 </style>
 </head>
@@ -150,62 +241,80 @@ footer {
 <body>
 
 <header>
-    <h1>Brightwater Events</h1>
-    <p>Your event questions, answered.</p>
+    <div class="brand">Brightwater <span>Events</span></div>
+    <div class="header-label">CUSTOMER HELP DESK</div>
 </header>
+
+<section class="hero">
+    <div class="eyebrow">YOUR EVENT SUPPORT ASSISTANT</div>
+    <h1>How can we help you?</h1>
+    <p>Get answers about your bookings, payments, venues and event policies through our intelligent help desk.</p>
+</section>
 
 <main>
 
     <section class="card">
-        <div id="eval-status">Evaluation results loading...</div>
+        <div class="eval-status" id="eval-status">
+            Checking system evaluation status...
+        </div>
 
-        <h2>How can we help?</h2>
-        <p>Ask a question about bookings, payments, venues or event policies.</p>
+        <h2>Ask Brightwater</h2>
+        <p class="description">
+            Enter your question below. For booking information,
+            include your booking ID and surname.
+        </p>
 
         <textarea
             id="question"
-            placeholder="Type your question here..."
+            maxlength="2000"
+            placeholder="For example: When is my event balance due?"
+            aria-label="Your question"
         ></textarea>
 
         <button class="ask-button" id="ask-button" onclick="askQuestion()">
             Ask Brightwater
         </button>
 
-        <p id="status"></p>
+        <p id="status" role="status" aria-live="polite"></p>
     </section>
 
     <section class="card">
-        <h2>Try an example</h2>
+        <h2>Quick questions</h2>
+        <p class="description">Select an example to get started.</p>
 
         <div class="examples">
-            <button class="example" onclick="useExample('How long before the event is the balance due?')">
+            <button class="example" onclick="useExample('When is the balance due?')">
                 Balance due
             </button>
 
-            <button class="example" onclick="useExample('What is the balance due date for booking BW-2014, surname Finch?')">
-                BW-2014 balance
+            <button class="example" onclick="useExample('What is the status of booking BW-2014? My surname is Finch.')">
+                Booking status
             </button>
 
-            <button class="example" onclick="useExample('Is the deposit paid for booking BW-2041, surname Bennett?')">
-                BW-2041 booking
+            <button class="example" onclick="useExample('What happens if I cancel 45 days before my event?')">
+                Cancellation policy
             </button>
 
-            <button class="example" onclick="useExample('Are dogs allowed at Harbour Room?')">
-                Dogs allowed?
+            <button class="example" onclick="useExample('Are dogs allowed at the venue?')">
+                Venue policies
             </button>
         </div>
     </section>
 
     <section class="card" id="result">
-        <h2>Answer</h2>
+        <div class="result-heading">
+            <h2>Answer</h2>
+            <button class="copy-button" onclick="copyAnswer()">Copy answer</button>
+        </div>
+
         <div class="answer" id="answer"></div>
 
-        <div class="sources">
+        <div class="metadata">
             <strong>Sources</strong>
             <div id="sources"></div>
         </div>
 
-        <div class="tools">
+        <div class="metadata">
             <strong>Tools used</strong>
             <div id="tools"></div>
         </div>
@@ -214,7 +323,7 @@ footer {
 </main>
 
 <footer>
-    Built by FIN-3QVZJQ
+    Brightwater Events Help Desk · Built by FIN-3QVZJQ
 </footer>
 
 <script>
@@ -228,17 +337,34 @@ function useExample(question) {
     questionInput.focus();
 }
 
+function addTags(container, values, emptyMessage) {
+    container.replaceChildren();
+
+    if (!values.length) {
+        container.textContent = emptyMessage;
+        return;
+    }
+
+    values.forEach(value => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = value;
+        container.appendChild(tag);
+    });
+}
+
 async function askQuestion() {
     const question = questionInput.value.trim();
 
     if (!question) {
         statusText.textContent = "Please enter a question.";
+        questionInput.focus();
         return;
     }
 
     askButton.disabled = true;
-    askButton.textContent = "Thinking...";
-    statusText.textContent = "Finding your answer...";
+    askButton.textContent = "Finding your answer...";
+    statusText.textContent = "Please wait while we process your question.";
     resultSection.style.display = "none";
 
     try {
@@ -266,43 +392,43 @@ async function askQuestion() {
 
         document.getElementById("answer").textContent = data.answer;
 
-        const sources = document.getElementById("sources");
-        sources.replaceChildren();
+        addTags(
+            document.getElementById("sources"),
+            data.sources,
+            "No sources available."
+        );
 
-        if (data.sources.length === 0) {
-            sources.textContent = "No sources";
-        } else {
-            data.sources.forEach(source => {
-                const tag = document.createElement("span");
-                tag.className = "tag";
-                tag.textContent = source;
-                sources.appendChild(tag);
-            });
-        }
-
-        const tools = document.getElementById("tools");
-        tools.replaceChildren();
-
-        if (data.tool_calls.length === 0) {
-            tools.textContent = "No tools used";
-        } else {
-            data.tool_calls.forEach(tool => {
-                const tag = document.createElement("span");
-                tag.className = "tag";
-                tag.textContent = tool.name;
-                tools.appendChild(tag);
-            });
-        }
+        addTags(
+            document.getElementById("tools"),
+            data.tool_calls.map(tool => tool.name),
+            "No tools used."
+        );
 
         resultSection.style.display = "block";
-        statusText.textContent = "Answer received.";
+        statusText.textContent = "Your answer is ready.";
+
+        resultSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
 
     } catch (error) {
         statusText.textContent =
-            "Sorry, something went wrong. Please try again.";
+            "We could not process your request. Please try again.";
     } finally {
         askButton.disabled = false;
         askButton.textContent = "Ask Brightwater";
+    }
+}
+
+async function copyAnswer() {
+    const answer = document.getElementById("answer").textContent;
+
+    try {
+        await navigator.clipboard.writeText(answer);
+        statusText.textContent = "Answer copied.";
+    } catch {
+        statusText.textContent = "Unable to copy the answer.";
     }
 }
 
@@ -314,20 +440,22 @@ questionInput.addEventListener("keydown", function(event) {
 });
 
 async function loadEvaluationStatus() {
+    const element = document.getElementById("eval-status");
+
     try {
         const response = await fetch("/evals_result.json");
 
         if (!response.ok) {
-            throw new Error("Evaluation results unavailable");
+            throw new Error("Unavailable");
         }
 
         const data = await response.json();
 
-        document.getElementById("eval-status").textContent =
-            data.summary || "Evaluation results unavailable";
+        element.textContent =
+            data.summary || "Help desk evaluation results available.";
+
     } catch {
-        document.getElementById("eval-status").textContent =
-            "Evaluation results not published yet.";
+        element.textContent = "Help desk is ready to assist you.";
     }
 }
 
