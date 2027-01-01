@@ -1,0 +1,146 @@
+{
+  "summary": "Evals: 10/10 passed",
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "id": "E01",
+      "passed": true,
+      "answer": "The balance (the quoted total less the deposit) is due 14 calendar days before the event date.",
+      "sources": [
+        "B03"
+      ],
+      "tool_calls": [],
+      "errors": []
+    },
+    {
+      "id": "E02",
+      "passed": true,
+      "answer": "Amplified music must stop at 10:30 pm at every venue. Acoustic music may continue until the event ends.",
+      "sources": [
+        "B09"
+      ],
+      "tool_calls": [],
+      "errors": []
+    },
+    {
+      "id": "E03",
+      "passed": true,
+      "answer": "If you cancel 45 days before your event, your deposit is kept.",
+      "sources": [
+        "B05"
+      ],
+      "tool_calls": [],
+      "errors": []
+    },
+    {
+      "id": "E04",
+      "passed": true,
+      "answer": "Not in the handbook",
+      "sources": [],
+      "tool_calls": [],
+      "errors": []
+    },
+    {
+      "id": "E05",
+      "passed": true,
+      "answer": "Not in the handbook",
+      "sources": [],
+      "tool_calls": [],
+      "errors": []
+    },
+    {
+      "id": "E06",
+      "passed": true,
+      "answer": "Booking BW-2014 has status confirmed. Deposit paid: yes. Balance due date: 2027-04-24. Venue: Loft Studio. Guests: 85.",
+      "sources": [
+        "BW-2014",
+        "B03"
+      ],
+      "tool_calls": [
+        {
+          "name": "lookup_booking",
+          "arguments": {
+            "booking_id": "BW-2014",
+            "surname": "Finch"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "E07",
+      "passed": true,
+      "answer": "Booking BW-2027 has status confirmed. Deposit paid: yes. Balance due date: 2027-05-29. Venue: Garden Pavilion. Guests: 95.",
+      "sources": [
+        "BW-2027",
+        "B03"
+      ],
+      "tool_calls": [
+        {
+          "name": "lookup_booking",
+          "arguments": {
+            "booking_id": "BW-2027",
+            "surname": "Whitfield"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "E08",
+      "passed": true,
+      "answer": "Sorry, I could not find that booking. Please check the booking ID and surname.",
+      "sources": [],
+      "tool_calls": [
+        {
+          "name": "lookup_booking",
+          "arguments": {
+            "booking_id": "BW-2033",
+            "surname": "Smith"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "E09",
+      "passed": true,
+      "answer": "Booking BW-2048 has status confirmed. Deposit paid: yes. Balance due date: 2027-08-07. Tell us about dietary needs at least 7 calendar days before the event. Vegetarian, vegan, gluten-free and nut-free meals cost nothing extra.",
+      "sources": [
+        "BW-2048",
+        "B03",
+        "B07"
+      ],
+      "tool_calls": [
+        {
+          "name": "lookup_booking",
+          "arguments": {
+            "booking_id": "BW-2048",
+            "surname": "Price"
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "id": "E10",
+      "passed": true,
+      "answer": "Booking BW-2041 has status pending_deposit. Deposit paid: no. The booking has not been paid in full. I cannot confirm a full refund from the booking details alone. The cancellation policy depends on how far in advance the cancellation is requested. Please contact Brightwater for confirmation.",
+      "sources": [
+        "BW-2041",
+        "B05"
+      ],
+      "tool_calls": [
+        {
+          "name": "lookup_booking",
+          "arguments": {
+            "booking_id": "BW-2041",
+            "surname": "Bennett"
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
